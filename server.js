@@ -35,6 +35,8 @@ async function start() {
   const server = new ApolloServer({
     typeDefs,
     resolvers,
+    introspection: true,      // <-- allow schema introspection in production
+    playground: true,         // <-- re-enable UI tooling (for older versions)
     context: ({ req }) => ({ user: req.user })
   });
 
